@@ -1,0 +1,20 @@
+name: Lean Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: "--wfail"
+          axiom-audit: "true"
+          lake-check: "paranoid"
+          use-mathlib-cache: "false"
