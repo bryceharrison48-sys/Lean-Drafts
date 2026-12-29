@@ -4,7 +4,13 @@ defaultTargets = ["Proofs"]
 
 [leanOptions]
 autoImplicit = false
+relaxedAutoImplicit = false
 pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
 
 [[lean_lib]]
 name = "Proofs"
