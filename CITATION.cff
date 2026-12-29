@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use these Lean proofs, please cite this repository as below."
+title: "Lean Proofs"
+type: software
+authors:
+  - family-names: "Harrison"
+    given-names: "Bryce"
+version: "0.1.0"
+date-released: 2026-12-29
+url: "https://github.com"
+license: Apache-2.0
