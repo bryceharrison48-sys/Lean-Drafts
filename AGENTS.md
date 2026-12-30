@@ -22,8 +22,8 @@ When auditing statements, writing proofs, or fixing elaboration errors, read the
 
 ## 4. Purpose & Skill Routing
 A formal Lean 4 mathematical workspace.
-- Specialized workflow skills live in `.github/skills/<name>/SKILL.md`.
-- When auditing statements, writing proofs, or fixing errors, read the corresponding `SKILL.md` file in `.github/skills/` before acting.
+- Specialized workflow skills live in `skills/<name>/SKILL.md`.
+- When auditing statements, writing proofs, or fixing errors, read the corresponding `SKILL.md` file in `skills/` before acting.
 
 ## 5. Hard Verification Rules
 - **Zero Shortcuts:** Never use `sorry`, `admit`, `axiom`, or `constant`.
