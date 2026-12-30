@@ -1,8 +1,8 @@
 # Lean 4 Formalization & Theorem Proving Instructions
 
 This repository is a formal Lean 4 mathematical proving environment.
-Specialized workflow skills live in `.github/skills/<name>/SKILL.md`.
-When auditing statements, writing proofs, or fixing elaboration errors, read the corresponding `SKILL.md` file in `.github/skills/` before acting.
+Specialized workflow skills live in `skills/<name>/SKILL.md`.
+When auditing statements, writing proofs, or fixing elaboration errors, read the corresponding `SKILL.md` file in `skills/` before acting.
 
 ## 1. Statement Fidelity & Rigor
 - **Exact Source-to-Statement Fidelity:** Formalize mathematical statements *exactly* as specified. Never alter hypotheses, weaken bounds, add vacuous `True` conclusions, or invent unrequested corollaries.
