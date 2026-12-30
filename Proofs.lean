@@ -2,6 +2,7 @@ import Proofs.Basic
 import Proofs.InvariantCorrespondence
 import Proofs.InvariantMechanics.Existence
 import Proofs.InvariantMechanics.GodelMirrorAndOccurrences
+import Proofs.InvariantMechanics.OneAccepted
 import Proofs.InvariantMechanics.QuantityNonManifestation
 import Proofs.InvariantMechanics.SingularDistinction
 import Proofs.NumberTheory
