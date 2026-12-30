@@ -7,7 +7,9 @@ Lean theorem drafting
 |---|---|
 | `Proofs/InvariantMechanics/Existence.lean` | Existence, bounded distinction, no maximal element |
 | `Proofs/InvariantMechanics/GodelMirrorAndOccurrences.lean` | Slot exclusion, self-reference, Gödel I and II, occurrence vs. content |
+| `Proofs/InvariantMechanics/OneAccepted.lean` | One accepted thing: conclusions, belief, existence, arithmetic, and reasons |
 | `Proofs/InvariantMechanics/QuantityNonManifestation.lean` | Zero-free counting and why 0 and infinity fail the quantity criteria |
+| `Proofs/InvariantMechanics/SingularDistinction.lean` | Input-blindness identifying 0, Unity, single occurrence, and step order |
 | `Proofs/ZeroAndInfinityCore.lean` | Zero, infinity, and zero-free counting |
 | `Proofs/ZeroDim.lean` | Zero-dimensional collapse |
 | `Proofs/OneDim.lean` | One-dimensional structure and its obstructions |
