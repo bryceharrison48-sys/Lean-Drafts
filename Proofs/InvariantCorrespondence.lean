@@ -90,6 +90,11 @@ theorem zeroD_single_slot_collapse :
   subsingleton_contrast_collapse (fun x y => by cases x; cases y; rfl)
   /-! ## Section 1A: Zero-Free Counting & Fractions (`PosNat`, `PosRat`) -/
 
+/-- Right cancellation on `Nat`, proved directly because the core lemma uses `propext`. -/
+private theorem nat_add_right_cancel {a b : Nat} : ∀ {c : Nat}, a + c = b + c → a = b
+  | 0,     h => h
+  | _ + 1, h => nat_add_right_cancel (Nat.succ.inj h)
+
 /-- Pure positive counting numbers `1, 2, 3, ...` with no `0` constructor. -/
 inductive PosNat : Type where
   | one : PosNat
@@ -118,12 +123,12 @@ theorem toNat_ofSucc : ∀ n : Nat, (ofSucc n).toNat = n + 1
   | n + 1 => congrArg Nat.succ (toNat_ofSucc n)
 
 theorem toNat_ne_zero : ∀ n : PosNat, n.toNat ≠ 0
-  | one    => Nat.succ_ne_zero 0
-  | succ m => Nat.succ_ne_zero m.toNat
+  | one    => fun h => Nat.noConfusion h
+  | succ _ => fun h => Nat.noConfusion h
 
 theorem toNat_pos : ∀ n : PosNat, 1 ≤ n.toNat
   | one    => Nat.le_refl 1
-  | succ m => Nat.le_step (toNat_pos m)
+  | succ m => Nat.le_succ_of_le (toNat_pos m)
 
 theorem toNat_injective : ∀ a b : PosNat, a.toNat = b.toNat → a = b
   | one,    one,    _ => rfl
@@ -541,7 +546,7 @@ private theorem ten_le_nine_mul_succ_plus_digit (d : Digit9) (q : Nat) :
 private theorem nine_step_inj (d₁ d₂ : Digit9) :
     ∀ q₁ q₂ : Nat, 9 * q₁ + d₁.valNat = 9 * q₂ + d₂.valNat → d₁ = d₂ ∧ q₁ = q₂
   | 0, 0, h => by
-      rw [Nat.mul_zero, Nat.zero_add, Nat.mul_zero, Nat.zero_add] at h
+      rw [Nat.mul_zero, Nat.zero_add, Nat.zero_add] at h
       exact ⟨Digit9.valNat_inj h, rfl⟩
   | 0, q₂ + 1, h => by
       rw [Nat.mul_zero, Nat.zero_add] at h
@@ -567,7 +572,7 @@ private theorem nine_step_inj (d₁ d₂ : Digit9) :
           _ = 9 * q₂ + (9 + d₂.valNat) := Nat.add_assoc _ _ _
           _ = 9 * q₂ + (d₂.valNat + 9) := by rw [Nat.add_comm 9 d₂.valNat]
           _ = (9 * q₂ + d₂.valNat) + 9 := (Nat.add_assoc _ _ _).symm
-      have hstep := nine_step_inj d₁ d₂ q₁ q₂ (Nat.add_right_cancel h1)
+      have hstep := nine_step_inj d₁ d₂ q₁ q₂ (nat_add_right_cancel h1)
       exact ⟨hstep.1, congrArg Nat.succ hstep.2⟩
 
 private theorem ten_le_cons_toNat (d : Digit9) (r : Bij9) :
@@ -1045,7 +1050,8 @@ theorem sub_eq_zero_iff {R : Type u} (G : SignedRing R) (a b : R) :
   constructor
   · intro h
     have h1 : G.add (G.neg b) a = G.add (G.neg b) b := by
-      rw [G.add_comm (G.neg b) a, h, G.add_comm (G.neg b) b, G.add_neg]
+      rw [G.add_comm (G.neg b) a, G.add_comm (G.neg b) b, G.add_neg]
+      exact h
     exact add_left_cancel G (G.neg b) a b h1
   · intro h
     rw [h]
@@ -1411,7 +1417,7 @@ private theorem nat_add_eq_zero_left {a b : Nat} (h : a + b = 0) : a = 0 := by
   | zero => rfl
   | succ a' =>
     rw [Nat.succ_add] at h
-    exact False.elim (Nat.succ_ne_zero _ h)
+    exact Nat.noConfusion h
 
 private theorem nat_shuffle_L (p b c d e : Nat) :
     (p + ((b + c) + d)) + e = (p + (e + d)) + (b + c) := by
@@ -1487,7 +1493,7 @@ theorem eq_of_balance (x y : ZCore)
     cases y with
     | zero =>
       change 0 + 0 = 0 + a.toNat at h
-      rw [Nat.zero_add] at h
+      rw [Nat.zero_add, Nat.zero_add] at h
       exact False.elim (PosNat.toNat_ne_zero a h.symm)
     | pos b =>
       change 0 + 0 = b.toNat + a.toNat at h
@@ -1517,7 +1523,7 @@ theorem eq_of_common_balance (u v : ZCore) (A B : Nat)
       _ = v.posPart + (u.negPart + (B + A)) := by rw [Nat.add_assoc u.negPart B A]
       _ = (v.posPart + u.negPart) + (B + A) := (Nat.add_assoc _ _ _).symm
       _ = (v.posPart + u.negPart) + (A + B) := by rw [Nat.add_comm B A]
-  exact Nat.add_right_cancel hbal
+  exact nat_add_right_cancel hbal
 
 def ofDiff : Nat → Nat → ZCore
   | 0,     0     => zero
@@ -1597,7 +1603,7 @@ theorem zAdd_assoc (x y z : ZCore) : zAdd (zAdd x y) z = zAdd x (zAdd y z) := by
               rw [h2]
         _ = ((zAdd (zAdd x y) z).negPart + ((x.posPart + y.posPart) + z.posPart)) + (zAdd x y).negPart :=
               nat_shuffle_L3 _ (zAdd x y).negPart (x.posPart + y.posPart) z.posPart
-    exact Nat.add_right_cancel hbal
+    exact nat_add_right_cancel hbal
   have hR : (zAdd x (zAdd y z)).posPart + ((x.negPart + y.negPart) + z.negPart) =
             (zAdd x (zAdd y z)).negPart + ((x.posPart + y.posPart) + z.posPart) := by
     have h1 := zAdd_balance x (zAdd y z)
@@ -1618,7 +1624,7 @@ theorem zAdd_assoc (x y z : ZCore) : zAdd (zAdd x y) z = zAdd x (zAdd y z) := by
               nat_shuffle_R2 _ x.posPart (zAdd y z).negPart (y.posPart + z.posPart)
         _ = ((zAdd x (zAdd y z)).negPart + ((x.posPart + y.posPart) + z.posPart)) + (zAdd y z).negPart := by
               rw [← Nat.add_assoc x.posPart y.posPart z.posPart]
-    exact Nat.add_right_cancel hbal
+    exact nat_add_right_cancel hbal
   exact eq_of_common_balance _ _ ((x.posPart + y.posPart) + z.posPart)
     ((x.negPart + y.negPart) + z.negPart) hL hR
 
@@ -1808,9 +1814,9 @@ def neg : F3 → F3
   | z0 => z0 | z1 => z2 | z2 => z1
 
 def mul : F3 → F3 → F3
-  | z0, _  => z0 | _,  z0 => z0
-  | z1, y  => y  | y,  z1 => y
-  | z2, z2 => z1
+  | z0, _  => z0
+  | z1, y  => y
+  | z2, z0 => z0 | z2, z1 => z2 | z2, z2 => z1
 
 def signedDomain : SignedDomain F3 where
   zero := z0
@@ -1834,7 +1840,7 @@ def signedDomain : SignedDomain F3 where
 theorem f3_both_locks_hold :
     signedDomain.one ≠ signedDomain.zero ∧
     signedDomain.add signedDomain.one signedDomain.one ≠ signedDomain.zero :=
-  ⟨fun h => nomatch h, fun h => nomatch h⟩
+  ⟨(fun h => nomatch h), (fun h => nomatch h)⟩
 
 end F3
 
@@ -1879,8 +1885,9 @@ def add : Bool → Bool → Bool
   | true,  true  => false
 
 def mul : Bool → Bool → Bool
-  | true,  true => true
-  | _,     _    => false
+  | false, _     => false
+  | true,  false => false
+  | true,  true  => true
 
 def signedDomain : SignedDomain Bool where
   zero := false
@@ -1935,8 +1942,9 @@ def add : Bool → Bool → Bool
   | true,  _ => true
 
 def mul : Bool → Bool → Bool
-  | true, true => true
-  | _,    _    => false
+  | false, _     => false
+  | true,  false => false
+  | true,  true  => true
 
 def model : NonCancelSemiring Bool where
   zero := false

@@ -1,2 +1,25 @@
 # Lean-Drafts
 Lean theorem drafting
+
+## Contents
+
+| File | Subject |
+|---|---|
+| `Proofs/InvariantMechanics/Existence.lean` | Existence, bounded distinction, no maximal element |
+| `Proofs/ZeroAndInfinityCore.lean` | Zero, infinity, and zero-free counting |
+| `Proofs/ZeroDim.lean` | Zero-dimensional collapse |
+| `Proofs/OneDim.lean` | One-dimensional structure and its obstructions |
+| `Proofs/InvariantCorrespondence.lean` | Combined formalization with concrete models |
+| `Proofs/Basic.lean`, `Proofs/NumberTheory.lean` | Small setup examples |
+
+## Adding a proof
+
+Put the `.lean` file anywhere inside `Proofs/`. Every file there is built
+automatically, so GitHub Actions reports an error if a proof does not check.
+
+## Building locally
+
+```bash
+lake exe cache get
+lake build --wfail
+```
