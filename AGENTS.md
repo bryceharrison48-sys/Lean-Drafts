@@ -1,17 +1,21 @@
-# Maintaining LeanAutoformalizationSkills
+# Lean 4 Formalization & Theorem Proving Instructions
 
-This repository contains portable Lean 4 formalization skills for Codex and Claude Code.
-The shared instructions live in `skills/<name>/SKILL.md`; supporting scripts,
-references, assets, and tests travel with each skill.
+This repository is a formal Lean 4 mathematical proving environment.
+Specialized workflow skills live in `.github/skills/<name>/SKILL.md`.
+When auditing statements, writing proofs, or fixing elaboration errors, read the corresponding `SKILL.md` file in `.github/skills/` before acting.
 
-- Keep one editable source for each skill. Keep metadata and cross-links consistent.
-- Preserve exact source-to-statement fidelity, independent audits, draft quarantine,
-  and the distinction between source topology and Lean proof status.
-- Make project conventions conditional. Do not embed personal names, private project
-  names, absolute workstation paths, or internal campaign histories in examples.
-- Preserve public-source attribution and third-party license notices.
-- Give delegated work disjoint write sets; have a fresh reviewer check substantial edits.
-- Read a skill and its relevant resources before changing it. Run its bundled tests
-  when changing a script; validate metadata and links after structural changes.
-- Do not modify existing skill installations as a side effect of editing this repository.
-- Repository visibility, commits, and pushes follow the user's current authorization.
+## 1. Statement Fidelity & Rigor
+- **Exact Source-to-Statement Fidelity:** Formalize mathematical statements *exactly* as specified. Never alter hypotheses, weaken bounds, add vacuous `True` conclusions, or invent unrequested corollaries.
+- **Forbidden Escape Hatches:** `sorry`, `admit`, `axiom`, and `native_decide` are strictly prohibited unless explicitly authorized in the prompt. Every theorem must compile cleanly against standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+- **Distinguish Drafts from Verified Proofs:** Keep unverified or experimental scratch work quarantined in draft files or PR branches. Never merge or claim completion until a theorem is compiler-verified.
+
+## 2. Proof Style & Cloud Performance
+- **Minimalist Tactic Discipline:** Prefer fast, deterministic tactics (`rfl`, `omega`, `linarith`, `ring`, `norm_num`, `decide`, `simp only [...]`, `exact`). Avoid broad `simp` calls that cause memory or CPU timeouts in cloud environments.
+- **Constructive Priority:** Prioritize constructive proofs and exact arithmetic before invoking classical choice.
+- **Proof Decomposition:** Keep proofs concise (ideally under 50 lines). Split large `calc` blocks, induction steps, or case analyses into small, focused `private lemma` helpers.
+- **Zero Prose Output:** When generating or fixing Lean code, output only valid Lean 4 code, exact terminal commands, and compiler diagnostics—no conversational filler or unrequested docstrings.
+
+## 3. Verification & Workspace Boundaries
+- **Compile-Before-Report:** Verify every `.lean` edit with `lake build` (or `lake env lean <file>`) and check `#print axioms <theorem_name>` before reporting completion.
+- **Sequential Single-Agent Control:** Execute tasks sequentially within the active workspace. Do not spawn background agents, modify configuration/instruction files unless asked, or touch local system paths outside the repository.
+- **Authorization:** Repository commits, branch pushes, and visibility changes follow explicit user authorization.
