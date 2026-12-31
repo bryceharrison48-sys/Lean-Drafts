@@ -1,7 +1,10 @@
 import Proofs.Basic
 import Proofs.InvariantCorrespondence
+import Proofs.InvariantMechanics.EndlessLine
 import Proofs.InvariantMechanics.Existence
+import Proofs.InvariantMechanics.Foundation
 import Proofs.InvariantMechanics.GodelMirrorAndOccurrences
+import Proofs.InvariantMechanics.OccurrenceAndTime
 import Proofs.InvariantMechanics.OneAccepted
 import Proofs.InvariantMechanics.QuantityNonManifestation
 import Proofs.InvariantMechanics.SingularDistinction

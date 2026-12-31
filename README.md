@@ -5,8 +5,11 @@ Lean theorem drafting
 
 | File | Subject |
 |---|---|
+| `Proofs/InvariantMechanics/EndlessLine.lean` | The hypothetical endless line: no identifiable point, forced numbering, and its value |
 | `Proofs/InvariantMechanics/Existence.lean` | Existence, bounded distinction, no maximal element |
+| `Proofs/InvariantMechanics/Foundation.lean` | Some and every, zero and one as definite, occurrence, and the forced correspondence |
 | `Proofs/InvariantMechanics/GodelMirrorAndOccurrences.lean` | Slot exclusion, self-reference, Gödel I and II, occurrence vs. content |
+| `Proofs/InvariantMechanics/OccurrenceAndTime.lean` | Occurrence count, displacement, and elapsed time |
 | `Proofs/InvariantMechanics/OneAccepted.lean` | One accepted thing: conclusions, belief, existence, arithmetic, and reasons |
 | `Proofs/InvariantMechanics/QuantityNonManifestation.lean` | Zero-free counting and why 0 and infinity fail the quantity criteria |
 | `Proofs/InvariantMechanics/SingularDistinction.lean` | Input-blindness identifying 0, Unity, single occurrence, and step order |
